@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vickson Sikanyika | Computer Scientist & Software Developer</title>
+    
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f172a;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .hero-text .highlight {
+            color: #60a5fa;
+        }
+
+        .hero-text h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #94a3b8;
+        }
+
+        .hero-image {
+            flex: 0 0 220px;
+        }
+
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #3b82f6;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #3b82f6;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+            font-size: 1.1rem;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+
+        /* Skills */
+        .skills-section {
+            background: #f1f5f9;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #1e293b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            color: #3b82f6;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -12px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #0f172a;
+            font-size: 1.4rem;
+        }
+
+        /* Experience */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .timeline-item i {
+            color: #3b82f6;
+            margin-right: 10px;
+        }
+
+        .timeline-item h3 {
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+
+        .timeline-date {
+            color: #3b82f6;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 30px -12px rgba(0,0,0,0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .project-content {
+            padding: 24px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .project-tech {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tech span {
+            background: #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: #f1f5f9;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #1e293b;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .contact-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #3b82f6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-text h2 {
+                font-size: 1.1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .btn {
+                padding: 10px 20px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">Vickson<span>Sikanyika</span></div>
+        <div class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+            <a href="#about"><i class="fas fa-user"></i> About</a>
+            <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+            <a href="#projects"><i class="fas fa-code"></i> Projects</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Vickson <span class="highlight">Sikanyika</span></h1>
+                <h2><i class="fas fa-laptop-code"></i> Computer Scientist | Software Developer | Web Developer</h2>
+                <p><i class="fas fa-map-marker-alt"></i> Lusaka, Zambia | Building digital solutions for Zambian businesses</p>
+                <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Hire Me</a>
+                <a href="#projects" class="btn btn-outline"><i class="fas fa-eye"></i> View Work</a>
+            </div>
+            <div class="hero-image">
+                <img src="vick.png" alt="Vickson Sikanyika" class="profile-img">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><i class="fas fa-quote-left" style="color: #3b82f6; margin-right: 10px;"></i> I'm Vickson Sikanyika, a passionate Computer Scientist based in Zambia with a mission to build digital solutions that solve real problems.</p>
+                <p style="margin-top: 20px;">I specialize in creating professional websites, custom software applications, online stalls for shops, and personal portfolios that help individuals and businesses establish a strong online presence.</p>
+                <p style="margin-top: 20px;"><i class="fas fa-check-circle" style="color: #3b82f6;"></i> 100% client satisfaction guaranteed</p>
+                <p><i class="fas fa-check-circle" style="color: #3b82f6;"></i> Responsive designs that work on all devices</p>
+                <p><i class="fas fa-check-circle" style="color: #3b82f6;"></i> Ongoing support after delivery</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div>Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div>Client Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div>Support Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item"><i class="fab fa-html5"></i> HTML5/CSS3</div>
+            <div class="skill-item"><i class="fab fa-js"></i> JavaScript</div>
+            <div class="skill-item"><i class="fab fa-python"></i> Python</div>
+            <div class="skill-item"><i class="fab fa-java"></i> Java</div>
+            <div class="skill-item"><i class="fab fa-react"></i> React</div>
+            <div class="skill-item"><i class="fab fa-node-js"></i> Node.js</div>
+            <div class="skill-item"><i class="fab fa-php"></i> PHP</div>
+            <div class="skill-item"><i class="fas fa-database"></i> MySQL</div>
+            <div class="skill-item"><i class="fab fa-git-alt"></i> Git/GitHub</div>
+            <div class="skill-item"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">What I Build</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-globe"></i>
+                <h3>Professional Websites</h3>
+                <p>Business websites that work perfectly on phones, tablets, and computers. Clean, fast, and professional.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-store"></i>
+                <h3>Online Stalls</h3>
+                <p>Simple online shops for Zambian sellers. All products in one place. Prices clearly shown. WhatsApp ordering.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-id-card"></i>
+                <h3>Personal Portfolios</h3>
+                <p>Online CVs that show who you are, your experience, skills, and how to contact you — all in one page.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-code"></i>
+                <h3>Custom Software</h3>
+                <p>Tailored software solutions to automate your business processes and save you time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Experience & Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3><i class="fas fa-graduation-cap"></i> Computer Science Degree</h3>
+                <div class="timeline-date">🎓 Current / Recent Graduate</div>
+                <p>Specializing in software development, web technologies, and database systems.</p>
+            </div>
+            <div class="timeline-item">
+                <h3><i class="fas fa-briefcase"></i> Freelance Web Developer</h3>
+                <div class="timeline-date">📅 2024 - Present</div>
+                <p>Building websites, online stalls, and portfolios for clients across Zambia.</p>
+            </div>
+            <div class="timeline-item">
+                <h3><i class="fas fa-rocket"></i> Codenet Technologies Zambia</h3>
+                <div class="timeline-date">🚀 Founder</div>
+                <p>Helping Zambian businesses and professionals establish their online presence.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section with Real Images -->
+<section id="projects">
+    <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1: Online Stall -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=400&fit=crop" alt="Online Store Dashboard" class="project-image">
+                <div class="project-content">
+                    <h3>🛒 Online Stall for Shops</h3>
+                    <p>Complete online shop for local businesses. Products grid, shopping cart, and WhatsApp ordering integration. Fully responsive e-commerce solution.</p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>LocalStorage</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 2: Personal Portfolio -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=600&h=400&fit=crop" alt="Portfolio Website" class="project-image">
+                <div class="project-content">
+                    <h3>👤 Personal Portfolio Website</h3>
+                    <p>Professional portfolio/CV page with modern design, dark/light theme, smooth animations, and fully responsive layout for all devices.</p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Font Awesome</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3: Business Website -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Business Dashboard" class="project-image">
+                <div class="project-content">
+                    <h3>🏢 Business Website</h3>
+                    <p>Complete corporate website with service showcase, team section, contact form, and Google Maps integration. Optimized for SEO and speed.</p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 4: Mobile App UI -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop" alt="Mobile App Design" class="project-image">
+                <div class="project-content">
+                    <h3>📱 Mobile App Interface</h3>
+                    <p>Modern mobile application UI design with smooth navigation, user authentication screens, and intuitive user experience flow.</p>
+                    <div class="project-tech">
+                        <span>Figma</span>
+                        <span>React Native</span>
+                        <span>UI/UX</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 5: Admin Dashboard -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Admin Dashboard" class="project-image">
+                <div class="project-content">
+                    <h3>📊 Admin Dashboard</h3>
+                    <p>Complete admin panel with analytics charts, user management, sales reports, and real-time data visualization.</p>
+                    <div class="project-tech">
+                        <span>React</span>
+                        <span>Chart.js</span>
+                        <span>API Integration</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 6: Restaurant Website -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop" alt="Restaurant Website" class="project-image">
+                <div class="project-content">
+                    <h3>🍽️ Restaurant Website</h3>
+                    <p>Beautiful restaurant website with online menu, reservation system, photo gallery, and location map.</p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>PHP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-grid">
+            <a href="mailto:vickson@codenet.co.zm" class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>inf.codenet@gmail.com</p>
+            </a>
+            <a href="tel:+260779293954" class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>+260 77 929 3954</p>
+            </a>
+            <a href="#" class="contact-card">
+                <i class="fab fa-facebook"></i>
+                <h3>Facebook</h3>
+                <p>Codenet Technologies Zambia</p>
+            </a>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <p style="font-size: 1.2rem;">📢 Ready to build your online presence?</p>
+            <p style="margin-top: 10px;">DM me on Facebook or WhatsApp for a <strong>free consultation</strong>.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Vickson Sikanyika | Codenet Technologies Zambia</p>
+        <p style="margin-top: 10px;">Computer Scientist | Software Developer | Building Zambia's Digital Future</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Simple mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks.style.display === 'flex') {
+            navLinks.style.display = 'none';
+        } else {
+            navLinks.style.display = 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '70px';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.backgroundColor = 'white';
+            navLinks.style.padding = '20px';
+            navLinks.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+            navLinks.style.zIndex = '999';
+        }
+    });
+
+    // Close mobile menu when window resizes above mobile breakpoint
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = '';
+            navLinks.style.position = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.padding = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                // Close mobile menu if open
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.querySelector('.nav-links');
+                    navLinks.style.display = 'none';
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
